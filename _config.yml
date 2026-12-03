@@ -1,0 +1,7 @@
+# GitHub Pages builds this repo with Jekyll from the root of main. Only the pages are the site:
+# the change log and its tooling stay in the repo but are not published. (.github/ is never
+# published: Jekyll skips folders that start with a dot.)
+exclude:
+  - changes/
+  - scripts/
+  - CHANGELOG.md
