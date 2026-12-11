@@ -17,6 +17,50 @@
     <p class="lead">From <i lang="non">varg</i>, wolf, and <i lang="non">kyn</i>, kin: the pack.
       We build Flutter starter kits and the apps that show them off.</p>
 
+    <section aria-labelledby="kit-title">
+      <h2 id="kit-title">Varkyn Offline-First Starter</h2>
+      <p>Works with Supabase. Works offline. Syncs when you're back online.</p>
+      <div class="table-scroll" role="region" aria-labelledby="kit-title" tabindex="0">
+        <table aria-labelledby="kit-title">
+          <thead>
+            <tr><td></td><th scope="col">Build it yourself on Supabase</th><th scope="col">A hosted sync service</th><th scope="col">The Varkyn kit</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">What you get</th><td>Full control; you design the queue, the retries and the conflict rules</td><td>Sync handled for you by a separate service</td><td>A working Flutter app with the queue, retries, per-field conflict handling and sync status screens already built and tested</td></tr>
+            <tr><th scope="row">What it takes</th><td>Your own build time, and the edge cases (app kills, duplicate sends, conflicts) are yours to find and test</td><td>A second service alongside Supabase, with its own pricing and terms</td><td>$49 one-time; connect your own Supabase project and rebrand.</td></tr>
+            <tr><th scope="row">Lock-in</th><td>None</td><td>Your sync depends on that service</td><td>None: plain Dart and SQL in your repo, on your own Supabase project</td></tr>
+            <tr><th scope="row">Proof</th><td>n/a</td><td>Their docs</td><td>Offlist, a task app built on the kit, in closed testing on Google Play</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>What the kit does</h3>
+      <ul>
+        <li>Offline writes go into a local queue, saved in the same transaction as the row, so an app kill loses neither.</li>
+        <li>Each change is applied once on the server, even if it's sent twice.</li>
+        <li>Conflicts merge per field: two devices editing different fields both keep their changes; for the same field, the last push to reach the server wins (the server's clock, not the phone's).</li>
+        <li>Deletes win: a deleted row doesn't come back.</li>
+        <li>Pulling server changes never overwrites unsynced local edits; it re-applies them on top.</li>
+        <li>Pulls are incremental from a saved cursor; after a long time offline it does a full resync.</li>
+        <li>Failed sends retry with backoff (2 s doubling to 5 minutes, with jitter) and respect the server's <code>Retry-After</code> header; the retry state survives restarts.</li>
+        <li>Changes the server refuses go to a "Sync issues" screen, where the user can retry or discard them.</li>
+        <li>A status bar shows "Offline · 3 changes waiting", "Syncing…", "Synced 10 s ago" or "1 change failed · tap to fix"; rows not yet synced show a badge.</li>
+        <li>Sync runs after a local write, on app start, when the app returns to the foreground, when the network comes back, on pull-to-refresh, and every minute in the foreground.</li>
+        <li>A "Simulate offline" switch lets you demo it in debug and demo builds.</li>
+        <li>Tests cover the sync engine.</li>
+      </ul>
+      <p><strong>Sync runs only while the app is open; changes made offline wait until the next time the app is open with a connection.</strong></p>
+      <h3>Proof</h3>
+      <p>Offlist is a task app built on this kit. It is in closed testing on Google Play.</p>
+      <div class="shots">
+        <img src="img/offlist/3.png" width="1080" height="1920" loading="lazy" alt="Offlist's task list with the status bar showing &quot;Synced just now&quot; above four tasks, one checked off">
+        <img src="img/offlist/6.png" width="1080" height="1920" loading="lazy" alt="Offlist's task list offline, with the status bar showing &quot;Offline (simulated) · 3 changes waiting&quot; and a cloud-off badge on each of the three unsynced tasks">
+      </div>
+      <h3>Price and license</h3>
+      <p>Price: $49 one-time, full source.</p>
+      <p>License: the full source in your project, yours to change, no subscription, unlimited own and client apps; no resale or redistribution.</p>
+      <p><em>Varkyn is not affiliated with Supabase.</em></p>
+    </section>
+
     <h2>Offlist</h2>
     <p>Offlist (Offline Task List) is a task list that works fully offline and syncs when you're
       back online. It's the demo app of the Varkyn Offline-First Starter.</p>
