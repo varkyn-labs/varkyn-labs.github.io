@@ -1,81 +1,235 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Varkyn</title>
-  <meta name="description" content="Varkyn: the pack that builds. Flutter starter kits and apps.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varkyn — Flutter apps, developer products and AI features</title>
+<meta name="description" content="Varkyn designs, builds and ships mobile apps, developer products and AI features. Every release is signed off before it ships.">
+<link rel="canonical" href="https://varkyn.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Varkyn">
+<meta property="og:title" content="Varkyn — Flutter apps, developer products and AI features">
+<meta property="og:description" content="Varkyn designs, builds and ships mobile apps, developer products and AI features. Every release is signed off before it ships.">
+<meta property="og:url" content="https://varkyn.dev/">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}a{color:inherit;text-decoration:none}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(7%,-5%,0) scale(1.14)}100%{transform:translate3d(-5%,6%,0) scale(.94)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sheen{to{background-position:200% center}}@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 currentColor}80%,100%{box-shadow:0 0 0 9px transparent}}@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+.au{position:absolute;border-radius:50%;filter:blur(110px);opacity:.42;animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+.r{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.26s}.d3{animation-delay:.4s}.d4{animation-delay:.56s}
+.gt{background:linear-gradient(90deg,#FFFFFF,#8A8F98,#FFFFFF,#8A8F98);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite}
+.ring{position:relative;overflow:hidden;isolation:isolate}.ring::before{content:"";position:absolute;inset:-200%;background:conic-gradient(#FFFFFF,#0A0A0A 25%,#8A8F98 50%,#0A0A0A 75%,#FFFFFF);animation:spin 5s linear infinite;z-index:-2}.ring::after{content:"";position:absolute;inset:1px;border-radius:inherit;background:#0A0A0A;z-index:-1}
+.card{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s,background .5s}.card:hover{transform:translateY(-6px);border-color:rgba(10,10,10,.22)!important;box-shadow:0 30px 70px rgba(10,10,10,.12)}
+.btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 48px rgba(255,255,255,0.248)!important}
+.gtd{background:linear-gradient(90deg,#0A0A0A,#8A8F98,#0A0A0A,#8A8F98);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite}
+.dot{animation:ping 2.4s ease-out infinite}.mq{animation:slide 44s linear infinite}.fl{animation:float 7s ease-in-out infinite}
+.lk{transition:color .25s}.lk:hover{color:#FFFFFF!important}
+@supports (animation-timeline:view()){.sv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}}
+@media (max-width:700px){header.r{border-radius:28px!important}header.r a.lk{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.st{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:820px}.st tbody tr{transition:background .3s}.st tbody tr:hover{background:#FFFFFF}.st tbody tr:last-child>*{border-bottom:0}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <p><strong>Varkyn</strong></p>
-  </header>
-  <main id="main">
-    <h1>Varkyn: the pack that builds</h1>
-    <p class="lead">From <i lang="non">varg</i>, wolf, and <i lang="non">kyn</i>, kin: the pack.
-      We build Flutter starter kits and the apps that show them off.</p>
+<div style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #0A0A0A; background: #FFFFFF; overflow: hidden">
 
-    <section aria-labelledby="kit-title">
-      <h2 id="kit-title">Varkyn Offline-First Starter</h2>
-      <p>Works with Supabase. Works offline. Syncs when you're back online.</p>
-      <div class="table-scroll" role="region" aria-labelledby="kit-title" tabindex="0">
-        <table>
-          <thead>
-            <tr><td></td><th scope="col">Build it yourself on Supabase</th><th scope="col">A hosted sync service</th><th scope="col">The Varkyn kit</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">What you get</th><td>Full control; you design the queue, the retries and the conflict rules</td><td>Sync handled for you by a separate service</td><td>A working Flutter app with the queue, retries, per-field conflict handling and sync status screens already built and tested</td></tr>
-            <tr><th scope="row">What it takes</th><td>Your own build time, and the edge cases (app kills, duplicate sends, conflicts) are yours to find and test</td><td>A second service alongside Supabase, with its own pricing and terms</td><td>$49 one-time; connect your own Supabase project and rebrand.</td></tr>
-            <tr><th scope="row">Lock-in</th><td>None</td><td>Your sync depends on that service</td><td>None: plain Dart and SQL in your repo, on your own Supabase project</td></tr>
-            <tr><th scope="row">Proof</th><td>n/a</td><td>Their docs</td><td>Offlist, a task app built on the kit, in closed testing on Google Play</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>What the kit does</h3>
-      <ul>
-        <li>Offline writes go into a local queue, saved in the same transaction as the row, so an app kill loses neither.</li>
-        <li>Each change is applied once on the server, even if it's sent twice.</li>
-        <li>Conflicts merge per field: two devices editing different fields both keep their changes; for the same field, the last push to reach the server wins (the server's clock, not the phone's).</li>
-        <li>Deletes win: a deleted row doesn't come back.</li>
-        <li>Pulling server changes never overwrites unsynced local edits; it re-applies them on top.</li>
-        <li>Pulls are incremental from a saved cursor; after a long time offline it does a full resync.</li>
-        <li>Failed sends retry with backoff (2 s doubling to 5 minutes, with jitter) and respect the server's <code>Retry-After</code> header; the retry state survives restarts.</li>
-        <li>Changes the server refuses go to a "Sync issues" screen, where the user can retry or discard them.</li>
-        <li>A status bar shows "Offline · 3 changes waiting", "Syncing…", "Synced 10 s ago" or "1 change failed · tap to fix"; rows not yet synced show a badge.</li>
-        <li>Sync runs after a local write, on app start, when the app returns to the foreground, when the network comes back, on pull-to-refresh, and every minute in the foreground.</li>
-        <li>A "Simulate offline" switch lets you demo it in debug and demo builds.</li>
-        <li>Tests cover the sync engine.</li>
-      </ul>
-      <p><strong>Sync runs only while the app is open; changes made offline wait until the next time the app is open with a connection.</strong></p>
-      <h3>Proof</h3>
-      <p>Offlist is a task app built on this kit. It is in closed testing on Google Play.</p>
-      <div class="shots">
-        <img src="img/offlist/3.png" width="1080" height="1920" loading="lazy" alt="Offlist's task list with the status bar showing &quot;Synced just now&quot; above four tasks, one checked off">
-        <img src="img/offlist/6.png" width="1080" height="1920" loading="lazy" alt="Offlist's task list offline, with the status bar showing &quot;Offline (simulated) · 3 changes waiting&quot; and a cloud-off badge on each of the three unsynced tasks">
-      </div>
-      <h3>Price and license</h3>
-      <p>Price: $49 one-time, full source.</p>
-      <p><a href="https://varkyn.gumroad.com/l/offline-starter">Buy on Gumroad</a></p>
-      <p>License: the full source in your project, yours to change, no subscription, unlimited own and client apps; no resale or redistribution.</p>
-      <p>Support: <a href="mailto:varkyn.support@gmail.com">varkyn.support@gmail.com</a></p>
-      <p><em>Varkyn is not affiliated with Supabase.</em></p>
-    </section>
+<div style="position: relative; overflow: hidden; isolation: isolate; background: #0A0A0A; color: #FFFFFF; border-radius: 0 0 44px 44px">
+<div class="au" aria-hidden="true" style="width: 680px; height: 680px; left: -160px; top: -220px; background: #8A8F98"></div>
+<div class="au" aria-hidden="true" style="width: 560px; height: 560px; right: -120px; top: 80px; background: #5A5F68; animation-delay: -6s"></div>
+<div class="au" aria-hidden="true" style="width: 420px; height: 420px; left: 38%; top: 520px; background: #B8BCC4; opacity: .32; animation-delay: -11s"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 30px 30px; -webkit-mask-image: linear-gradient(180deg, #0A0A0A 0%, transparent 85%); mask-image: linear-gradient(180deg, #0A0A0A 0%, transparent 85%); z-index: -1"></div>
 
-    <h2>Offlist</h2>
-    <p>Offlist (Offline Task List) is a task list that works fully offline and syncs when you're
-      back online. It's the demo app of the Varkyn Offline-First Starter.</p>
-    <ul>
-      <li><a href="offlist/privacy.html">Offlist privacy policy</a></li>
-      <li><a href="offlist/delete-account.html">Delete your Offlist account</a></li>
-    </ul>
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px 0">
+<header class="r" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 10px 10px 22px; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; background: rgba(10,10,10,.55); backdrop-filter: blur(16px)">
+<a href="/" style="display: flex"><img src="/assets/varkyn-logo-white.svg" alt="Varkyn home" style="height: 34px; width: auto"></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 30px; font-size: 15px; color: #B8BCC4">
+<a class="lk" href="/work/">Work</a><a class="lk" href="/kit/">Starter kit</a><a class="lk" href="/about/">About</a>
+<a class="btn" href="/work/#services" style="color: #0A0A0A; background: #FFFFFF; font-weight: 600; padding: 11px 20px; border-radius: 999px; box-shadow: 0 6px 28px rgba(255,255,255,0.158)">Work with us</a>
+</nav>
+</header>
+</div>
 
-    <h2>Contact</h2>
-    <p>Email <a href="mailto:varkyn.support@gmail.com">varkyn.support@gmail.com</a>.</p>
-  </main>
-  <footer>
-    <p>This site has no ads, no cookies and no tracking.</p>
-  </footer>
+<section style="max-width: 1280px; margin: 0 auto; padding: 104px 40px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 7 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
+<a href="/kit/" class="r d1 ring" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; font-size: 14px; color: #B8BCC4"><span class="dot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #8A8F98; color: rgba(255,255,255,0.27); flex: none"></span>Offline-First Starter · coming soon on Gumroad <span aria-hidden="true">→</span></a>
+<h1 class="r d2" style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(56px, 7.6vw, 116px); line-height: 0.94; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance">Software that does <span class="gt" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; padding-right: 0.06em">what it says.</span></h1>
+<p class="r d3" style="margin: 0; font-size: 20px; line-height: 1.55; color: #B8BCC4; max-width: 590px">Varkyn designs, builds and ships mobile apps, developer products and AI features. Fifteen specialised departments cover every step, and every release is signed off before it ships.</p>
+<div class="r d4" style="display: flex; flex-wrap: wrap; gap: 14px">
+<a class="btn" href="/work/" style="background: #FFFFFF; color: #0A0A0A; font-weight: 600; padding: 16px 28px; border-radius: 999px; box-shadow: 0 8px 36px rgba(255,255,255,0.18)">See our work</a>
+<a class="ring" href="/work/#services" style="font-weight: 500; padding: 16px 28px; border-radius: 999px">Work with us</a>
+</div>
+<div class="r d4" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #8A8F98; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1)">
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF"></span>LIVE ON PUB.DEV</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF"></span>OPEN SOURCE ON GITHUB</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 2px; background: #8A8F98"></span>TESTING ON GOOGLE PLAY</span>
+</div>
+</div>
+<div class="r d3" style="flex: 4 1 320px; min-width: 0; display: flex; justify-content: center; position: relative">
+<div aria-hidden="true" style="position: absolute; width: 360px; height: 360px; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,255,255,0.203), transparent 65%)"></div>
+<img class="fl" src="/assets/varkyn-mark.svg" alt="" aria-hidden="true" style="position: relative; width: 100%; max-width: 400px; height: auto; display: block; filter: drop-shadow(0 20px 60px rgba(255,255,255,0.113))">
+</div>
+</section>
+
+<div style="border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(10,10,10,.6); overflow: hidden; padding: 18px 0">
+<div class="mq" style="display: flex; gap: 48px; width: max-content; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #8A8F98; white-space: nowrap">
+<span>TECHNOLOGY</span><span style="color: #B8BCC4">✦</span><span>INNOVATION</span><span style="color: #FFFFFF">✦</span><span>DIGITAL</span><span style="color: #8A8F98">✦</span><span>ISO/IEC 25010</span><span>·</span><span>OWASP MASVS</span><span>·</span><span>OWASP ASVS</span><span>·</span><span>WCAG 2.2 AA</span><span>·</span><span>RESEARCH → BUILD → CHECK → SHIP</span><span style="color: #B8BCC4">✦</span>
+<span>TECHNOLOGY</span><span style="color: #B8BCC4">✦</span><span>INNOVATION</span><span style="color: #FFFFFF">✦</span><span>DIGITAL</span><span style="color: #8A8F98">✦</span><span>ISO/IEC 25010</span><span>·</span><span>OWASP MASVS</span><span>·</span><span>OWASP ASVS</span><span>·</span><span>WCAG 2.2 AA</span><span>·</span><span>RESEARCH → BUILD → CHECK → SHIP</span><span style="color: #B8BCC4">✦</span>
+</div>
+</div>
+</div>
+
+<section class="sv" style="max-width: 1280px; margin: 0 auto; padding: 128px 40px 112px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #5A5F68">01 — STATUS BOARD</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(38px, 4.2vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">What's live <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #5A5F68">right now.</span></h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5A5F68">
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #0A0A0A"></span>Live</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #5A5F68"></span>Testing</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #5A5F68"></span>Coming</span>
+</div>
+</div>
+<div style="overflow-x: auto; border: 1px solid rgba(10,10,10,.1); border-radius: 20px; background: #FFFFFF; box-shadow: 0 40px 120px rgba(10,10,10,.07), inset 0 1px 0 rgba(10,10,10,.06)">
+<table class="st" style="font-size: 15px">
+<thead><tr>
+<th scope="col" style="width: 30%; text-align: left; padding: 18px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; font-weight: 500; color: #5A5F68; border-bottom: 1px solid rgba(10,10,10,.08)">PRODUCT</th>
+<th scope="col" style="width: 22%; text-align: left; padding: 18px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; font-weight: 500; color: #5A5F68; border-bottom: 1px solid rgba(10,10,10,.08)">TYPE</th>
+<th scope="col" style="width: 28%; text-align: left; padding: 18px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; font-weight: 500; color: #5A5F68; border-bottom: 1px solid rgba(10,10,10,.08)">STATUS</th>
+<th scope="col" style="width: 20%; text-align: left; padding: 18px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; font-weight: 500; color: #5A5F68; border-bottom: 1px solid rgba(10,10,10,.08)">PRICE</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; padding: 22px 24px; font-weight: 600; font-size: 17px; border-bottom: 1px solid rgba(10,10,10,.06)"><a class="lk" href="/kit/">Offline-First Starter →</a></th><td style="padding: 22px 24px; color: #5A5F68; border-bottom: 1px solid rgba(10,10,10,.06)">Flutter starter kit</td><td style="padding: 22px 24px; border-bottom: 1px solid rgba(10,10,10,.06)"><span style="display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px; border-radius: 999px; background: rgba(10,10,10,0.054); color: #0A0A0A; font-size: 14px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #5A5F68; flex: none"></span>Coming soon on Gumroad</span></td><td style="padding: 22px 24px; border-bottom: 1px solid rgba(10,10,10,.06)">$49 one-time</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 22px 24px; font-weight: 600; font-size: 17px; border-bottom: 1px solid rgba(10,10,10,.06)">Offlist</th><td style="padding: 22px 24px; color: #5A5F68; border-bottom: 1px solid rgba(10,10,10,.06)">Android task app</td><td style="padding: 22px 24px; border-bottom: 1px solid rgba(10,10,10,.06)"><span style="display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px; border-radius: 999px; background: rgba(10,10,10,0.054); color: #5A5F68; font-size: 14px"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 2px; background: #5A5F68; flex: none"></span>Closed testing on Google Play</span></td><td style="padding: 22px 24px; border-bottom: 1px solid rgba(10,10,10,.06)">Free · Pro $2.99</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 22px 24px; font-weight: 600; font-size: 17px; border-bottom: 1px solid rgba(10,10,10,.06)"><a class="lk" href="https://github.com/varkyn-labs/varkyn-offline-starter-lite">Starter Lite ↗</a></th><td style="padding: 22px 24px; color: #5A5F68; border-bottom: 1px solid rgba(10,10,10,.06)">Open-source kit</td><td style="padding: 22px 24px; border-bottom: 1px solid rgba(10,10,10,.06)"><span style="display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px; border-radius: 999px; background: rgba(10,10,10,0.054); color: #0A0A0A; font-size: 14px"><span class="dot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #0A0A0A; color: rgba(10,10,10,0.27); flex: none"></span>Public on GitHub</span></td><td style="padding: 22px 24px; border-bottom: 1px solid rgba(10,10,10,.06)">Free · MIT</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 22px 24px; font-weight: 600; font-size: 17px; border-bottom: 1px solid rgba(10,10,10,.06)"><a class="lk" href="https://pub.dev/packages/varkyn_sync_status">varkyn_sync_status ↗</a></th><td style="padding: 22px 24px; color: #5A5F68; border-bottom: 1px solid rgba(10,10,10,.06)">Flutter package</td><td style="padding: 22px 24px; border-bottom: 1px solid rgba(10,10,10,.06)"><span style="display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px; border-radius: 999px; background: rgba(10,10,10,0.054); color: #0A0A0A; font-size: 14px"><span class="dot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #0A0A0A; color: rgba(10,10,10,0.27); flex: none"></span>Live on pub.dev</span></td><td style="padding: 22px 24px; border-bottom: 1px solid rgba(10,10,10,.06)">Free</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="sv" style="max-width: 1280px; margin: 0 auto; padding: 96px 40px 112px; display: flex; flex-direction: column; gap: 52px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 780px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #0A0A0A">02 — WHAT WE DO</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(38px, 4.2vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">We ship our own products, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #0A0A0A">and build for clients.</span></h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<a class="card" href="/kit/" style="flex: 1.25 1 520px; min-width: 0; position: relative; overflow: hidden; isolation: isolate; border-radius: 30px; padding: 40px; background: #0A0A0A; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px; border: 1px solid #0A0A0A">
+<div class="au" aria-hidden="true" style="width: 420px; height: 420px; right: -140px; top: -160px; background: #8A8F98; opacity: .35"></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8A8F98">A — DEVELOPER PRODUCTS</div>
+<h3 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; max-width: 460px">Working foundations for <span class="gt" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">Flutter teams.</span></h3>
+<p style="margin: 0; color: #B8BCC4; max-width: 480px">Starter kits and packages with the hard parts already done.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08)"><span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; flex: none"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2L9.5 3.5"/></svg></span>Offline sync</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A8F98">WORKING</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08)"><span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; flex: none"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2L9.5 3.5"/></svg></span>Sign-in</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A8F98">WORKING</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08)"><span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; flex: none"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2L9.5 3.5"/></svg></span>Payments</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A8F98">WORKING</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08)"><span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; flex: none"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2L9.5 3.5"/></svg></span>Account deletion</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A8F98">WORKING</span></div></div>
+<span style="margin-top: 8px; font-weight: 600">Offline-First Starter →</span>
+</a>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<a class="card" href="/work/" style="flex: 1 1 auto; position: relative; overflow: hidden; border: 1px solid rgba(10,10,10,.09); border-radius: 26px; padding: 32px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><div aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #0A0A0A, #0A0A0A); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(10,10,10,.14); display: flex; align-items: center; justify-content: center; font-size: 18px">↗</span></div>
+<h3 style="margin: 6px 0 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Apps</h3>
+<p style="margin: 0; color: #5A5F68">Our own apps, built on our own products. They prove the foundations work before anyone pays for them.</p>
+<span style="margin-top: auto; font-weight: 600; color: #0A0A0A">See Offlist →</span>
+</a>
+<a class="card" href="/work/#services" style="flex: 1 1 auto; position: relative; overflow: hidden; border: 1px solid rgba(10,10,10,.09); border-radius: 26px; padding: 32px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><div aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #0A0A0A, #0A0A0A); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(10,10,10,.14); display: flex; align-items: center; justify-content: center; font-size: 18px">↗</span></div>
+<h3 style="margin: 6px 0 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Client services</h3>
+<p style="margin: 0; color: #5A5F68">Flutter apps and AI features built for your team, with the same checks and a person accountable for delivery.</p>
+<span style="margin-top: auto; font-weight: 600; color: #0A0A0A">Work with us →</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="sv" style="max-width: 1280px; margin: 0 auto; padding: 32px 40px 112px">
+<div style="position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.1); border-radius: 32px; background: #0A0A0A; color: #FFFFFF; padding: 72px 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div class="au" aria-hidden="true" style="width: 520px; height: 520px; right: -120px; top: -160px; background: #8A8F98; opacity: .5"></div>
+<div class="au" aria-hidden="true" style="width: 380px; height: 380px; right: 160px; bottom: -220px; background: #5A5F68; opacity: .35; animation-delay: -8s"></div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #8A8F98">03 — FLAGSHIP</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(38px, 4.2vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">The complete <span class="gt" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">offline-first</span> Flutter app.</h2>
+<p style="margin: 0; font-size: 18px; color: #B8BCC4; max-width: 540px">Supabase sync, sign-in, payments and account deletion already working, with Offlist, a real app built on it, in closed testing on Google Play.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a class="btn" href="/kit/" style="background: #FFFFFF; color: #0A0A0A; font-weight: 600; padding: 16px 28px; border-radius: 999px; box-shadow: 0 8px 36px rgba(255,255,255,0.18)">See the kit</a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #B8BCC4">$49 one-time · full source</span>
+</div>
+<div style="font-size: 13px; color: #8A8F98">Works with Supabase. Varkyn is not affiliated with Supabase.</div>
+</div>
+<div class="fl" style="flex: 1 1 360px; min-width: 0; max-width: 440px; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: rgba(10,10,10,.7); backdrop-filter: blur(20px); box-shadow: 0 40px 100px rgba(10,10,10,.55), inset 0 1px 0 rgba(255,255,255,.08); padding: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<div style="display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 11px 14px; background: rgba(255,255,255,0.054); color: #B8BCC4; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span class="dot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #8A8F98; color: rgba(255,255,255,0.27); flex: none"></span>OFFLINE · 2 CHANGES WAITING</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 15px 6px; border-bottom: 1px solid rgba(255,255,255,.07)"><span>Send the invoice</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B8BCC4">NOT SYNCED</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 15px 6px; border-bottom: 1px solid rgba(255,255,255,.07)"><span>Book the venue</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B8BCC4">NOT SYNCED</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 15px 6px; color: #8A8F98"><span>Review the draft</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">SYNCED</span></div>
+<div style="display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 11px 14px; background: rgba(255,255,255,0.054); color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; flex: none"></span>BACK ONLINE · SYNCED</div>
+</div>
+</div>
+</section>
+
+<section class="sv" style="max-width: 1280px; margin: 0 auto; padding: 96px 40px 120px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #5A5F68">04 — HOW WE WORK</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(38px, 4.2vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">Built with process. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #5A5F68">Signed off at every gate.</span></h2>
+</div>
+<a class="lk" href="/about/" style="font-weight: 600; color: #0A0A0A">How Varkyn works →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.04em">
+<span style="border: 1px solid rgba(10,10,10,.14); border-radius: 999px; padding: 10px 16px; color: #0A0A0A">IDEA</span><span aria-hidden="true" style="width: 22px; height: 1px; background: linear-gradient(90deg, #5A5F68, #0A0A0A)"></span>
+<span style="background: #0A0A0A; color: #FFFFFF; font-weight: 500; border-radius: 999px; padding: 10px 16px">APPROVED</span><span aria-hidden="true" style="width: 22px; height: 1px; background: linear-gradient(90deg, #5A5F68, #0A0A0A)"></span>
+<span style="border: 1px solid rgba(10,10,10,.14); border-radius: 999px; padding: 10px 16px; color: #0A0A0A">REQUIREMENTS</span><span aria-hidden="true" style="width: 22px; height: 1px; background: linear-gradient(90deg, #5A5F68, #0A0A0A)"></span>
+<span style="border: 1px solid rgba(10,10,10,.14); border-radius: 999px; padding: 10px 16px; color: #0A0A0A">DESIGN</span><span aria-hidden="true" style="width: 22px; height: 1px; background: linear-gradient(90deg, #5A5F68, #0A0A0A)"></span>
+<span style="border: 1px solid rgba(10,10,10,.14); border-radius: 999px; padding: 10px 16px; color: #0A0A0A">BUILD</span><span aria-hidden="true" style="width: 22px; height: 1px; background: linear-gradient(90deg, #5A5F68, #0A0A0A)"></span>
+<span style="border: 1px solid rgba(10,10,10,.14); border-radius: 999px; padding: 10px 16px; color: #0A0A0A">TEST</span><span aria-hidden="true" style="width: 22px; height: 1px; background: linear-gradient(90deg, #5A5F68, #0A0A0A)"></span>
+<span style="background: #0A0A0A; color: #FFFFFF; font-weight: 500; border-radius: 999px; padding: 10px 16px">SIGNED OFF</span><span aria-hidden="true" style="width: 22px; height: 1px; background: linear-gradient(90deg, #5A5F68, #0A0A0A)"></span>
+<span style="border: 1px solid rgba(10,10,10,.14); border-radius: 999px; padding: 10px 16px; color: #0A0A0A">RELEASE</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); border: 1px solid rgba(10,10,10,.09); border-radius: 28px; background: #FFFFFF; overflow: hidden; box-shadow: 0 30px 80px rgba(10,10,10,.06)"><div style="padding: 36px 32px; border-left: 1px solid rgba(10,10,10,.08); margin-left: -1px"><div class="gtd" style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; font-weight: 600; letter-spacing: -0.045em; line-height: 1">15</div><div style="color: #5A5F68; margin-top: 14px; max-width: 200px">departments, from research to release</div></div><div style="padding: 36px 32px; border-left: 1px solid rgba(10,10,10,.08); margin-left: -1px"><div class="gtd" style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; font-weight: 600; letter-spacing: -0.045em; line-height: 1">1,000+</div><div style="color: #5A5F68; margin-top: 14px; max-width: 200px">automated tests in our delivery pipeline</div></div><div style="padding: 36px 32px; border-left: 1px solid rgba(10,10,10,.08); margin-left: -1px"><div class="gtd" style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; font-weight: 600; letter-spacing: -0.045em; line-height: 1">53</div><div style="color: #5A5F68; margin-top: 14px; max-width: 200px">checks drawn from public standards</div></div><div style="padding: 36px 32px; border-left: 1px solid rgba(10,10,10,.08); margin-left: -1px"><div class="gtd" style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; font-weight: 600; letter-spacing: -0.045em; line-height: 1">0</div><div style="color: #5A5F68; margin-top: 14px; max-width: 200px">releases shipped without sign-off</div></div></div>
+</section>
+
+<section class="sv" style="max-width: 1280px; margin: 0 auto; padding: 16px 40px 120px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #5A5F68">05 — TECHNOLOGY</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(38px, 4.2vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">The stack <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #5A5F68">we build with.</span></h2>
+</div>
+<p style="margin: 0; max-width: 380px; color: #5A5F68; font-size: 15px">Proven, well-supported tools, chosen so your app is easy to maintain after handover.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px"><div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #5A5F68">MOBILE</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Flutter</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Dart</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">React Native</span></div></div><div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #5A5F68">PLATFORMS</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Android</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">iOS</span></div></div><div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #5A5F68">BACKEND &amp; DATA</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Supabase</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">PostgreSQL</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">REST APIs</span></div></div><div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #5A5F68">PAYMENTS</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">RevenueCat</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Google Play Billing</span></div></div><div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #5A5F68">DELIVERY</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">GitHub Actions</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Automated testing</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Semantic Versioning</span></div></div><div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #5A5F68">AI FEATURES</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">LLM APIs</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Search</span><span style="padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(10,10,10,.12); background: #FFFFFF; font-size: 15px; font-weight: 500">Summaries</span></div></div></div>
+</section>
+
+<section class="sv" style="max-width: 1280px; margin: 0 auto; padding: 0 40px 120px">
+<div class="ring" style="border-radius: 36px; padding: 1px">
+<div style="position: relative; overflow: hidden; isolation: isolate; border-radius: 35px; background: #0A0A0A; color: #FFFFFF; padding: 96px 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+<div class="au" aria-hidden="true" style="width: 600px; height: 600px; left: 50%; top: 40%; margin-left: -300px; background: #8A8F98; opacity: .45"></div>
+<div class="au" aria-hidden="true" style="width: 360px; height: 360px; left: 10%; bottom: -200px; background: #B8BCC4; opacity: .28; animation-delay: -5s"></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #B8BCC4">06 — CONTACT</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(48px, 6.4vw, 96px); line-height: 0.96; font-weight: 600; letter-spacing: -0.045em; max-width: 960px">Tell us what <span class="gt" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">you're building.</span></h2>
+<p style="margin: 0; font-size: 18px; color: #B8BCC4">Products, client projects, partnerships and support.</p>
+<a class="btn" href="mailto:varkyn.dev@gmail.com" style="margin-top: 8px; background: #FFFFFF; color: #0A0A0A; font-weight: 600; padding: 18px 32px; border-radius: 999px; box-shadow: 0 10px 48px rgba(255,255,255,0.225)">varkyn.dev@gmail.com</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #0A0A0A; color: #FFFFFF; margin-top: 24px; border-radius: 44px 44px 0 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="/assets/varkyn-logo-white.svg" alt="Varkyn" style="height: 36px; width: auto; align-self: flex-start"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8A8F98">TECHNOLOGY · INNOVATION · DIGITAL</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; color: #B8BCC4">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #FFFFFF; font-weight: 500">Company</span><a class="lk" href="/about/">About</a><a class="lk" href="/work/">Work</a><a class="lk" href="https://github.com/varkyn-labs">GitHub</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #FFFFFF; font-weight: 500">Products</span><a class="lk" href="/kit/">Offline-First Starter</a><a class="lk" href="https://github.com/varkyn-labs/varkyn-offline-starter-lite">Starter Lite</a><a class="lk" href="https://pub.dev/packages/varkyn_sync_status">varkyn_sync_status</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #FFFFFF; font-weight: 500">Offlist</span><a class="lk" href="/offlist/privacy.html">Privacy policy</a><a class="lk" href="/offlist/delete-account.html">Delete your account</a></div>
+</div>
+</div>
+<div aria-hidden="true" style="max-width: 1280px; margin: 0 auto; padding: 0 40px; overflow: hidden"><div style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 700; font-size: clamp(110px, 19vw, 280px); line-height: 0.8; letter-spacing: -0.06em; text-align: center; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-top: 24px">VARKYN</div></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 22px 40px 40px; border-top: 1px solid rgba(255,255,255,.06); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8A8F98"><span>© 2026 Varkyn</span><span>Varkyn is not affiliated with Supabase.</span></div>
+</footer>
+
+</div>
 </body>
 </html>
