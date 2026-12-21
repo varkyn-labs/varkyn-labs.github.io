@@ -1,14 +1,14 @@
-# Public pages (varkyn-dev.github.io)
+# Public pages (varkyn.dev)
 
-Plain HTML for **https://varkyn-dev.github.io**, the public site in its own repository. Copy the
+Plain HTML for **https://varkyn.dev**, the public site in its own repository. Copy the
 contents of this folder (not the folder itself) to the root of that repository. GitHub Pages
 serves it as is: no build step, no scripts, no cookies, no tracking, no external fonts.
 
 | Page | URL | Used for |
 |------|-----|----------|
-| `index.html` | https://varkyn-dev.github.io/ | Varkyn, Offlist, contact |
-| `offlist/privacy.html` | https://varkyn-dev.github.io/offlist/privacy.html | Play Console: privacy policy URL |
-| `offlist/delete-account.html` | https://varkyn-dev.github.io/offlist/delete-account.html | Play Console: account deletion URL |
+| `index.html` | `varkyn.dev/` | Varkyn, Offlist, contact |
+| `offlist/privacy.html` | `varkyn.dev/offlist/privacy.html` | Play Console: privacy policy URL |
+| `offlist/delete-account.html` | `varkyn.dev/offlist/delete-account.html` | Play Console: account deletion URL |
 
 ## Owner details (filled in 2026-11-18)
 - Operator: Varkyn, operated by Sami Ur Rahman, Pakistan.
