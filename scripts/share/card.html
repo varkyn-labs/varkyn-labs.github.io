@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Share-card template (1200x630) for scripts/make_share_images.py. Brand tokens only: black #0A0A0A,
+     white #FFFFFF, grey #8A8F98, graphite #5A5F68; self-hosted fonts. Not published (scripts/ is excluded). -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0A0A0A; }
+  .card { box-sizing: border-box; width: 1200px; height: 630px; padding: 72px 80px; display: flex;
+          flex-direction: column; justify-content: space-between; color: #FFFFFF; font-family: Inter, sans-serif; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .top img { height: 44px; }
+  .label { font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.12em; color: #8A8F98; }
+  h1 { margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 76px;
+       line-height: 1.02; letter-spacing: -0.035em; max-width: 960px; }
+  h1 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #8A8F98; }
+  .bottom { display: flex; align-items: flex-end; justify-content: space-between; }
+  .sub { font-size: 28px; line-height: 1.4; color: #8A8F98; max-width: 820px; }
+  .mark { height: 96px; opacity: 1; }
+  .rule { height: 2px; width: 120px; background: #5A5F68; margin-bottom: 28px; }
+</style></head>
+<body><div class="card">
+  <div class="top"><img src="/assets/varkyn-wordmark-white.svg" alt=""><span class="label" id="label"></span></div>
+  <div><div class="rule"></div><h1 id="title"></h1></div>
+  <div class="bottom"><div class="sub" id="sub"></div><img class="mark" src="/assets/varkyn-mark.svg" alt=""></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('label').textContent = q.get('label') || '';
+  document.getElementById('sub').textContent = q.get('sub') || '';
+  const t = document.getElementById('title'); t.textContent = q.get('title') || '';
+  if (q.get('em')) { const e = document.createElement('em'); e.textContent = ' ' + q.get('em'); t.appendChild(e); }
+</script>
+</body></html>
