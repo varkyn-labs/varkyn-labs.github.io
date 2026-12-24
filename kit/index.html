@@ -68,6 +68,7 @@ body{margin:0;background:#FFFFFF}a{color:inherit;text-decoration:none}
 .st,.cmp{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:820px}.st tbody tr:last-child>*,.cmp tbody tr:last-child>*{border-bottom:0}
 @media (max-width:480px){header.r{flex-wrap:nowrap!important;gap:12px!important;padding:8px 8px 8px 18px!important;border-radius:999px!important}header.r img{height:21px!important}header.r .btn{padding:9px 14px!important;font-size:14px!important;white-space:nowrap}}
 @media (max-width:480px){#buy{padding-left:16px!important;padding-right:16px!important}.buybox{padding:48px 20px!important;gap:40px!important}.pricecard{padding:24px!important}}
+.faq summary{list-style-position:outside;margin-left:1.1em}.faq summary:focus-visible{outline:2px solid #0A0A0A;outline-offset:4px;border-radius:4px}.faq details[open] summary{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -132,6 +133,15 @@ body{margin:0;background:#FFFFFF}a{color:inherit;text-decoration:none}
 </div>
 </section>
 
+<!-- DEMO SLOT (window plan A3): the owner's short Offlist demo (airplane mode on, add tasks, back
+online, sync). To add it: save the video as /assets/offlist-demo.mp4 (and a first frame as
+/assets/offlist-demo.jpg), then replace this comment with:
+<figure style="max-width: 1280px; margin: 0 auto; padding: 0 40px 72px">
+<video src="/assets/offlist-demo.mp4" poster="/assets/offlist-demo.jpg" controls muted playsinline preload="none" style="width: 100%; border-radius: 22px; border: 1px solid rgba(10,10,10,.09)"></video>
+<figcaption style="font-size: 13px; color: #0A0A0A; padding-top: 12px">Offlist, a task app built on the kit, going offline and syncing when it's back online.</figcaption>
+</figure>
+Self-hosted only: no video sites, no external requests. -->
+
 <section class="sv" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 112px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 860px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #0A0A0A">02 — COMPARE</div>
@@ -156,13 +166,52 @@ body{margin:0;background:#FFFFFF}a{color:inherit;text-decoration:none}
 <div style="font-size: 13px; color: #0A0A0A">Works with Supabase. Varkyn is not affiliated with Supabase.</div>
 </section>
 
+<section class="sv" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 112px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 800px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #0A0A0A">03 — WHAT'S IN THE ZIP</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(38px, 4.2vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">What you download: <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #0A0A0A">version 1.0.3.</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 18px">
+<div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0A0A0A">Z-01</span><div style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 21px">The full Flutter app</div><div style="color: #0A0A0A">The complete source for Android and iOS: the sync engine, the sign-in screens, account deletion and the paywall example.</div></div>
+<div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0A0A0A">Z-02</span><div style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 21px">The Supabase side</div><div style="color: #0A0A0A">The database migrations and email templates for your own Supabase project, applied with the Supabase CLI.</div></div>
+<div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0A0A0A">Z-03</span><div style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 21px">Tests</div><div style="color: #0A0A0A">Tests for the sync engine, the local database and the app's screens.</div></div>
+<div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0A0A0A">Z-04</span><div style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 21px">Guides</div><div style="color: #0A0A0A">Setup, architecture and rebranding guides, a guide to adding your own synced table, and a privacy policy template.</div></div>
+<div class="card" style="border: 1px solid rgba(10,10,10,.09); border-radius: 22px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0A0A0A">Z-05</span><div style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 21px">The license</div><div style="color: #0A0A0A">The Pro license: one developer, unlimited own and client apps, every v1.x update included.</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; border-top: 1px solid rgba(10,10,10,.12); padding-top: 22px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em">NEW IN 1.0.3</span>
+<span style="color: #0A0A0A; overflow-wrap: anywhere">The paywall shows the store's product title without the app name that Google Play adds in brackets.</span>
+</div>
+</section>
+
+<section id="faq" class="sv" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 112px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 800px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #0A0A0A">04 — QUESTIONS</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(38px, 4.2vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -0.035em">Before you buy, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #0A0A0A">the straight answers.</span></h2>
+</div>
+<div class="faq" style="border-top: 1px solid rgba(10,10,10,.12); max-width: 960px">
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">Do I need my own Supabase project?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">Yes. The kit works with Supabase: you connect your own project and apply the kit's database migrations with the Supabase CLI. Varkyn is not affiliated with Supabase.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">What if the app is killed in the middle of a change?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">Nothing is lost. Offline writes go into a local queue, saved in the same transaction as the row, so an app kill loses neither. Failed sends retry with backoff, and the retry state survives restarts.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">What if two devices edit the same row?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">Conflicts merge per field: two devices editing different fields both keep their changes; for the same field, the last push to reach the server wins (the server's clock, not the phone's).</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">Can a change be applied twice?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">No. Each change is applied once on the server, even if it's sent twice.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">Does it sync while the app is closed?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">No. Sync runs only while the app is open; changes made offline wait until the next time the app is open with a connection. While it's open, sync runs after a local write, on app start, when the app returns to the foreground, when the network comes back, on pull-to-refresh, and every minute in the foreground.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">How do my users know what has synced?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">A status bar shows “Offline · 3 changes waiting”, “Syncing…”, “Synced 10 s ago” or “1 change failed · tap to fix”, and rows not yet synced show a badge. Changes the server refuses go to a Sync issues screen, where the user can retry or discard them.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">Can I use it for client work?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">Yes: unlimited own and client apps. The license is per developer, so each developer who works with the kit's source needs their own. You may give a client the source of the app you built for them. No resale or redistribution of the kit.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">Are updates included?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">All v1.x updates are included at no extra cost. A future v2 may be sold separately.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">Can I get a refund?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">Because the kit is source code that can't be returned, there are no refunds after download, except if the kit doesn't work as described on this page and you report it within 14 days of purchase. We first try to fix the problem; if we can't, you get a full refund and delete your copy of the kit.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">Can I try it first?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">Yes. <a class="lk" href="https://github.com/varkyn-labs/varkyn-offline-starter-lite" style="text-decoration: underline">Starter Lite</a> is free: the local database, the app structure, the theme and one sample offline screen, without sync, sign-in, account deletion or payments.</p></details>
+<details style="border-bottom: 1px solid rgba(10,10,10,.12); padding: 22px 0"><summary style="cursor: pointer; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere">Is there a real app built on it?</summary><p style="margin: 14px 0 0; max-width: 760px; color: #0A0A0A; line-height: 1.6; overflow-wrap: anywhere">Yes. Offlist, a task app built on the kit, is in closed testing on Google Play.</p></details>
+</div>
+<div style="font-size: 13px; color: #0A0A0A">Something else? <a class="lk" href="mailto:support@varkyn.dev" style="text-decoration: underline">support@varkyn.dev</a></div>
+</section>
+
 <section id="buy" class="sv" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 120px">
 <div class="ring" style="border-radius: 36px; padding: 1px">
 <div class="buybox" style="position: relative; overflow: hidden; isolation: isolate; border-radius: 35px; background: #0A0A0A; color: #FFFFFF; padding: 72px 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div class="au" aria-hidden="true" style="width: 560px; height: 560px; left: -160px; bottom: -280px; background: #8A8F98; opacity: .45"></div>
 <div class="au" aria-hidden="true" style="width: 380px; height: 380px; right: 10%; top: -220px; background: #5A5F68; opacity: .35; animation-delay: -6s"></div>
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #8A8F98">03 — GET THE KIT</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #8A8F98">05 — GET THE KIT</div>
 <h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(44px, 5.4vw, 80px); line-height: 0.96; font-weight: 600; letter-spacing: -0.045em">Start from an app that <span class="gt" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">already works offline.</span></h2>
 <p style="margin: 0; font-size: 18px; color: #8A8F98; max-width: 520px">Buy once, keep the source. Rebrand it, connect your Supabase project and ship.</p>
 </div>
