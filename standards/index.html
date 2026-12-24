@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standards — Varkyn</title>
+  <meta name="description" content="The public standards Varkyn's quality checks draw on, and what each check covers.">
+  <link rel="canonical" href="https://varkyn.dev/standards/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Varkyn">
+  <meta property="og:title" content="Standards — Varkyn">
+  <meta property="og:description" content="The public standards Varkyn's quality checks draw on, and what each check covers.">
+  <meta property="og:url" content="https://varkyn.dev/standards/">
+  <meta property="og:image" content="https://varkyn.dev/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Varkyn: Flutter apps and developer products.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+  <!-- Draft for the owner's review (window plan A5, 2026-12-24). Plain language; no legal claims
+       beyond the Pro license and what Gumroad, GitHub and Cloudflare say. -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <p><a href="/">Varkyn</a></p>
+    <nav aria-label="Varkyn">
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/refunds/">Refunds</a>
+      <a href="/terms/">Terms</a>
+      <a href="/standards/" aria-current="page">Standards</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Standards</h1>
+    <p>Before anything ships, we check it against a short list of checks drawn from public
+      standards: 53 checks in all. They are our own checks, written for the work we do, not
+      the standards' text. We check against these standards; we don't claim certification.</p>
+
+    <div class="table-scroll" role="region" aria-label="Standards table" tabindex="0">
+    <table>
+      <caption class="skip">The standards our checks draw on</caption>
+      <thead>
+        <tr><th scope="col">Standard</th><th scope="col">Area</th><th scope="col">Checks</th><th scope="col">What we check</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 level AA</a></th>
+          <td>Accessibility</td>
+          <td>11</td>
+          <td>Contrast, names for screen readers, status messages, target size, text size, not colour alone, keyboard and focus, motion, forms, dragging and sign-in.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://mas.owasp.org/MASVS/">OWASP MASVS</a></th>
+          <td>Mobile app security</td>
+          <td>8</td>
+          <td>Storage, cryptography, sign-in, network, platform use, code, resilience and privacy.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP ASVS level 1</a></th>
+          <td>Backend and API security</td>
+          <td>8</td>
+          <td>Authentication, sessions, access control, input, errors and logs, data protection, configuration, and files and APIs.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://support.google.com/googleplay/android-developer/answer/10787469">Google Play data safety and GDPR basics</a></th>
+          <td>Privacy and user data</td>
+          <td>8</td>
+          <td>The data safety form, the privacy policy, account deletion, consent, collecting only what's needed, users' rights, protection and logs.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://www.iso.org/standard/78176.html">ISO/IEC 25010:2023</a></th>
+          <td>Software product quality</td>
+          <td>9</td>
+          <td>Functional suitability, performance, compatibility, interaction, reliability, security, maintainability, flexibility and safety.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://semver.org/">Semantic Versioning and pub.dev scoring</a></th>
+          <td>Predictable package releases</td>
+          <td>9</td>
+          <td>Version numbers, the changelog, release tags, a publish dry run, conventions, documentation, static analysis, platforms and dependencies, and the SDK range.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Each check has a stable ID. Before a release, each check that applies is marked pass, fail
+      or not applicable, with evidence: a test, a build step, a file, a screenshot, or why it
+      doesn't apply.</p>
+  </main>
+  <footer>
+    <p>Varkyn · <a href="mailto:hello@varkyn.dev">hello@varkyn.dev</a> · <a href="mailto:support@varkyn.dev">support@varkyn.dev</a></p>
+  </footer>
+</body>
+</html>
