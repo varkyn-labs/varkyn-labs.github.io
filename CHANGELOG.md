@@ -3,6 +3,48 @@
 <!-- Generated from changes/ (one file per change, newest first). Don't edit by hand: add an
 entry with `python scripts/changelog.py --what ... --why ...`. -->
 
+### 2026-12-24 16:09 PKT
+- **What changed:** Removed the hidden 'Draft for the owner's review' HTML notes from the contact, privacy, refunds, terms and standards pages
+- **Why:** The owner approved the five pages by merging site PR #18 on 2026-12-24, so they are no longer drafts
+- **Files:** `contact/index.html`, `privacy/index.html`, `refunds/index.html`, `terms/index.html`, `standards/index.html`
+- **Triggered by:** owner request 2026-12-24 after merging #18
+- **Model used:** claude-code
+
+### 2026-12-24 13:00 PKT
+- **What changed:** Site privacy page names Varkyn, Pakistan as responsible and keeps emails up to 2 years; footer Offlist links renamed to Offlist privacy and Offlist account deletion
+- **Why:** Owner answers on site PR #18, 2026-12-24: controller without a personal name (22 Dec platform-identity decision), a fixed email retention period, and footer labels that tell the Offlist pages apart from the site privacy page
+- **Files:** `privacy/index.html`, `index.html`, `about/index.html`, `work/index.html`, `kit/index.html`
+- **Triggered by:** owner answers on site PR #18
+- **Model used:** claude-code
+
+### 2026-12-24 11:54 PKT
+- **What changed:** Added contact, site privacy, refund policy, terms and standards pages (plain-language drafts for the owner's review) with a brand-token stylesheet, linked them from every main page's footer and added them to the sitemap
+- **Why:** Window plan A5 (owner 2026-12-22; the March website RFC's contact, legal and standards scope pulled forward, kept for this week on 2026-12-24): buyers and clients need a contact page, a site privacy policy, a refund policy consistent with the Pro license, terms, and the standards behind our checks
+- **Files:** `contact/index.html`, `privacy/index.html`, `refunds/index.html`, `terms/index.html`, `standards/index.html`, `assets/pages.css`, `index.html`, `about/index.html`, `work/index.html`, `kit/index.html`, `sitemap.xml`
+- **Triggered by:** window plan A5
+- **Model used:** claude-code
+
+### 2026-12-24 11:47 PKT
+- **What changed:** Kit page: added a 'what's in the zip' section matching v1.0.3 (with what's new in 1.0.3), an 11-question FAQ, and a commented-out slot for the owner's Offlist demo video; the buy section is now 05
+- **Why:** Window plan A3 (owner 2026-12-22, kept for this week on 2026-12-24): the FAQ uses only RFC #182's verified claims and the Pro license, so the page answers buyers' questions without promising more than the kit does
+- **Files:** `kit/index.html`
+- **Triggered by:** window plan A3
+- **Model used:** claude-code
+
+### 2026-12-22 13:34 PKT
+- **What changed:** SEO and sharing: Open Graph image tags and Twitter large-image cards on every page, two generated share cards (assets/share.png, assets/share-kit.png) with their template and generator in scripts/, canonical and Open Graph tags on the two Offlist pages, Organization JSON-LD on Home, Product JSON-LD on the kit page (the decided 49 USD and the Gumroad URL), sitemap.xml and robots.txt
+- **Why:** Window plan A2 (owner request, 22 Dec): links shared on X, dev.to and in email show a branded card; search engines get canonical URLs, a sitemap and structured data
+- **Files:** `index.html`, `work/index.html`, `kit/index.html`, `about/index.html`, `offlist/privacy.html`, `offlist/delete-account.html`, `assets/share.png`, `assets/share-kit.png`, `scripts/make_share_images.py`, `scripts/share/card.html`, `sitemap.xml`, `robots.txt`
+- **Triggered by:** owner window plan A2
+- **Model used:** claude-code
+
+### 2026-12-22 13:30 PKT
+- **What changed:** Department count 16 to 20 on Home (hero sentence, stats number) and About (meta and og descriptions, intro, heading, Delivery card: Architecture, Desktop Engineering, AI Engineering and DevOps & Cloud added, count 8 to 12)
+- **Why:** Window plan A1 (owner request, 22 Dec): engine PR varkyn-labs/varkyn#243 added four departments, each with layer: delivery in its charter
+- **Files:** `index.html`, `about/index.html`
+- **Triggered by:** owner window plan A1
+- **Model used:** claude-code
+
 ### 2026-12-21 09:35 PKT
 - **What changed:** Offlist privacy policy and account deletion page: contact support@varkyn.dev instead of varkyn.dev@gmail.com (mail links, visible text, deletion request subject kept); privacy policy 'Last updated' set to 21 December 2026
 - **Why:** Owner decision 2026-12-21: Offlist's contact is support@varkyn.dev (email routing on varkyn.dev is live)
